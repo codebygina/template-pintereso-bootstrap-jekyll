@@ -8,13 +8,13 @@ layout: default
 
   <h1 class="font-weight-bold title">When the plan says one thing and the system does another, I sort it out.</h1>
 
-  Nobody investigates a number that's going up. At my last job, an API was creating duplicate records in our marketing database for months. Our mailable audience grew beautifully right up until it blew past our account limit and tripped an alarm. I got handed the question. The integration wasn't matching on email address, and the duplicates turned out to be the smaller half of the problem.
+<p> Nobody investigates a number that's going up. At my last job, an API was creating duplicate records in our marketing database for months. Our mailable audience grew beautifully right up until it blew past our account limit and tripped an alarm. I got handed the question. The integration wasn't matching on email address, and the duplicates turned out to be the smaller half of the problem. </p>
 
-I started by finding out how lead creation was supposed to work, from developer interviews and the existing documentation, and then compared that to what the automations were actually doing. It turned out to be nine separate problems. I fixed the ones that lived in Account Engagement and wrote requirements for the developers on the rest. The flow chart I built along the way became the team's standing reference for explaining the pipeline to leadership and to the sales and marketing teams.
+<p>I started by finding out how lead creation was supposed to work, from developer interviews and the existing documentation, and then compared that to what the automations were actually doing. It turned out to be nine separate problems. I fixed the ones that lived in Account Engagement and wrote requirements for the developers on the rest. The flow chart I built along the way became the team's standing reference for explaining the pipeline to leadership and to the sales and marketing teams.</p>
 
-That's what marketing operations is for me: owning the marketing automation platform and making sure what it does matches what the business decided. My home base is Salesforce Account Engagement (Pardot), with HubSpot experience alongside it. Next, I'd like to do this work for a company that helps small businesses and solo sellers grow.
+<p>That's what marketing operations is for me: owning the marketing automation platform and making sure what it does matches what the business decided. My home base is Salesforce Account Engagement (Pardot), with HubSpot experience alongside it. Next, I'd like to do this work for a company that helps small businesses and solo sellers grow.</p>
 
-(I also sell on Etsy, eBay, and Depop, so I've read those platform emails from the seller's side.)
+<p>(I also sell on Etsy, eBay, and Depop, so I've read those platform emails from the seller's side.)</p>
 
   <h2>Let's Talk</h2>
   <p>
