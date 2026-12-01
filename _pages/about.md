@@ -2,7 +2,6 @@
 title: "About Me"
 permalink: "/about/"
 layout: default
-image: 
 ---
 <div class="container mt-4 mb-5">
   <img src="/assets/images/sal.jpg" alt="Molly Purcell-Weatherwalks" style="width:170px; height:170px; border-radius:50%; object-fit:cover;">

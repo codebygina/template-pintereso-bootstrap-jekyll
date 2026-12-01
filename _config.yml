@@ -28,6 +28,12 @@ plugins:
 # Defaults
 defaults:
 
+  # default social preview image (og:image) for any page that does not set its own
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/home-og.jpg
+
   # all posts
   - scope:
       path: "_posts"
