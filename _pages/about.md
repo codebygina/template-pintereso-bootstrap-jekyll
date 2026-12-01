@@ -7,7 +7,7 @@ layout: default
   <img src="/assets/images/sal.jpg" alt="Molly Purcell-Weatherwalks" style="width:170px; height:170px; border-radius:50%; object-fit:cover;">
 
   <h1 class="font-weight-bold title">When the plan says one thing and the system does another, I sort it out.</h1>
-
+<br><br>
 <p> Nobody investigates a number that's going up. At my last job, an API was creating duplicate records in our marketing database for months. Our mailable audience grew beautifully right up until it blew past our account limit and tripped an alarm. I got handed the question. The integration wasn't matching on email address, and the duplicates turned out to be the smaller half of the problem. </p>
 
 <p>I started by finding out how lead creation was supposed to work, from developer interviews and the existing documentation, and then compared that to what the automations were actually doing. It turned out to be nine separate problems. I fixed the ones that lived in Account Engagement and wrote requirements for the developers on the rest. The flow chart I built along the way became the team's standing reference for explaining the pipeline to leadership and to the sales and marketing teams.</p>
