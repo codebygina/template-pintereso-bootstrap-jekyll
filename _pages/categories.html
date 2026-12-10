@@ -1,41 +1,106 @@
 ---
-title: "Categories"
+title: "Projects"
 layout: default
-permalink: "/categories.html"
+permalink: "/projects/"
 ---
-
 <section class="mt-4 mb-5">
-    
-    <div class="container mb-1">
-        <h1 class="font-weight-bold title">Categories</h1>    
-        <div class="row">
-        {% include menu-categories.html %}
+  <div class="container mb-4">
+    <h1 class="font-weight-bold title">Projects</h1>
+  </div>
+
+  <div class="container-fluid">
+    <div class="card-columns">
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/utm-link-builder.jpg" class="card-img-top" alt="UTM Builder tool">
+        <div class="card-body">
+          <h3>UTM Builder</h3>
+          <p>A free, no-code UTM link builder for marketers. Builds campaign URLs from approved source, medium, campaign, and content values (including link-location tracking, e.g. header vs. footer), saves reusable presets by campaign type, and keeps attribution data clean and consistent across a team.</p>
+          <a href="https://mollypw.com/UTM-Link-Builder" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
         </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/ShowThisNotThat.png" class="card-img-top" alt="Show This, Not That: Pardot personalization tool">
+        <div class="card-body">
+          <h3>Show This, Not That</h3>
+          <p>Sending the right message to the right audience doesn't have to be complicated. Describe your if/then logic and my tool tells you which native Pardot feature to use, gives you the click-by-click setup, and generates a full QA test matrix with every prospect profile you need and what should render for each.</p>
+          <a href="https://mollypw.com/Show-This-Not-That-Pardot-Personalization-Tool/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/print-doctor.jpg" class="card-img-top" alt="Print Doctor screenshot">
+        <div class="card-body">
+          <h3>Print Doctor</h3>
+          <p>A browser-based tool for diagnosing why an old family photo has faded or shifted color, and generating exact step-by-step repair instructions for Photoshop or GIMP.</p>
+          <a href="https://mollypw.com/Print-Doctor" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/freeze.jpg" class="card-img-top" alt="Freeze screenshot">
+        <div class="card-body">
+          <h3>Freeze</h3>
+          <p>An Android accessibility-service app that freezes the screen so you can trace an image displayed on it without touches registering: a digital lightbox for tracing photos, art references, or documents directly off the screen.</p>
+          <a href="https://github.com/MollyPW/Freeze" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/ip-warming-checklist-card.jpg" class="card-img-top" alt="The foolproof IP warming checklist project page">
+        <div class="card-body">
+          <h3>IP Warming Checklist</h3>
+          <p>A branded, dated checklist for warming a new sending IP or domain: DNS and Postmaster Tools setup, choosing your best content, finding your click baseline, growth and scale-back rules by mailbox provider, and a 9-step scale-back playbook. Interactive on the web, plus downloadable Word and PDF versions.</p>
+          <a href="https://mollypw.com/projects/ip-warming-checklist/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/mcae-sms-teardown-header.jpg" class="card-img-top" alt="One-page teardown: three ways to text a prospect out of MCAE">
+        <div class="card-body">
+          <h3>Three Ways to Text a Prospect out of MCAE*</h3>
+          <p>A one-page Marketing Ops teardown of SMS options for Account Engagement: Mogli, External Actions, and Salesforce's almost-native Marketing Cloud permission set licenses, with the limits and gotchas that are not in the sales deck. Web page plus a downloadable PDF.</p>
+          <a href="https://mollypw.com/projects/mcae-sms-teardown/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/journey-migration-playbook-card.jpg" class="card-img-top" alt="Bar chart of prospects per journey branch above the title: Live journey migration playbook">
+        <div class="card-body">
+          <h3>Live Journey Migration Playbook</h3>
+          <p>A recreation of a real prospect journey migration with a fictional company and 300 fictional prospects: an 8-branch journey in Lucid, three BigQuery SQL queries that route and check every prospect, and a test matrix. Web page plus downloadable SQL and data.</p>
+          <a href="https://mollypw.com/projects/journey-migration-playbook/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/mcae-duplicates-teardown-header.jpg" class="card-img-top" alt="Two identical vintage engraved pigeons facing each other, a gold halo behind one, above the title: three ways to deal with duplicates between MCAE and Salesforce">
+        <div class="card-body">
+          <h3>Three Ways to Deal with Duplicates Between MCAE and Salesforce</h3>
+          <p>A one-page Marketing Ops teardown of how MCAE and Salesforce each define a duplicate: why they show up, how to block them in Salesforce, live with them in MCAE, or merge them with a dedupe tool, and the connector setting that is unavailable where you need it most. Web page plus a downloadable PDF.</p>
+          <a href="https://mollypw.com/projects/mcae-duplicates-teardown/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/mcae-ai-teardown-header.jpg" class="card-img-top" alt="One-page teardown: three ways to put AI in an MCAE program">
+        <div class="card-body">
+          <h3>Three Ways to Put AI in an MCAE Program</h3>
+          <p>A one-page Marketing Ops teardown of AI options for Account Engagement: Einstein and Agentforce, External Actions, and working outside the platform, with the edition requirements, failure modes and privacy paperwork from Salesforce documentation. Web page plus a downloadable PDF.</p>
+          <a href="https://mollypw.com/projects/mcae-ai-teardown/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{{ site.baseurl }}/assets/images/obs-pomodoro-timer-header.jpg" class="card-img-top" alt="A tomato character sitting on a table in a painted still life of food, above the title: a free, single-file Pomodoro timer for OBS">
+        <div class="card-body">
+          <h3>Pomodoro Timer for OBS</h3>
+          <p>A free, single-file Pomodoro timer for OBS Studio streams, built after a Lua script froze OBS. Branded on-screen countdown, break and focus chimes through your headset, remembers its place if OBS restarts, and starts itself when you go live. Live demo, setup steps and a download.</p>
+          <a href="https://mollypw.com/projects/obs-pomodoro-timer/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+        </div>
+      </div>
+
     </div>
-
-
-<div class="container-fluid">
-    <div class="card-columns">
-    {% for category in site.categories %}
-    </div> 
-    
-    <h3 class="mt-4 display-4" id="{{ category[0] | downcase }}"><small class="text-muted">#</small> {{ category[0] }}</h3><hr>
-    
-    <div class="card-columns">
-
-        {% assign pages_list = category[1] %}
-        {% for post in pages_list %}
-          {% if post.title != null %}
-              {% if group == null or group == post.group %}
-                {% include card-post.html %}
-              {% endif %}
-          {% endif %}
-        {% endfor %}
-        {% assign pages_list = nil %}
-        {% assign group = nil %}
-
-    {% endfor %}
-    </div>
-</div>
-    
+  </div>
 </section>

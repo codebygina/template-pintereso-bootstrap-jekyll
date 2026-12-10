@@ -1,0 +1,115 @@
+---
+title: "A Pomodoro timer for OBS that starts when I go live"
+layout: default
+permalink: "/projects/obs-pomodoro-timer/"
+description: "A free, single-file Pomodoro timer for OBS Studio streams. Branded, chimes through your headset, remembers its place if OBS restarts, and starts itself when you press Start Streaming. Built with Claude after a free Lua script froze OBS."
+image: "/assets/images/obs-pomodoro-timer-social.jpg"
+---
+<div class="container mt-4 mb-5" style="max-width: 860px;">
+
+  <p class="mb-1" style="letter-spacing: .12em; font-weight: 700; font-size: .85rem; color: #1D3557;">SIDE PROJECT &middot; NOVEMBER 2026</p>
+  <h1 class="font-weight-bold title">A Pomodoro timer for OBS that starts when I go live</h1>
+
+  <p class="lead">
+    I follow the Pomodoro method in theory. In practice I kept missing the break half, and my focus and productivity paid for it. So I put the timer somewhere I can't ignore it: on screen, on stream.
+  </p>
+
+  <p>
+    <a href="{{ site.baseurl }}/projects/obs-pomodoro-timer/obs-pomodoro-timer.zip" class="btn btn-outline-dark mr-2 mb-2" download>Download the timer (zip)</a>
+    <a href="#try-it" class="btn btn-outline-dark mb-2">Try it right here</a>
+  </p>
+
+  <img src="{{ site.baseurl }}/assets/images/obs-pomodoro-timer-header.jpg"
+       alt="A tomato character sitting on a table in a painted still life of food, above the title: a free, single-file Pomodoro timer for OBS."
+       class="img-fluid mb-4" style="border: 1px solid rgba(29,53,87,.22);" width="1920" height="1080">
+
+  <h2 class="mt-4" id="try-it">Try it</h2>
+  <p>
+    This is the real timer, set to a 15-second focus and 9-second breaks so you can watch it switch. Hover over it and press Start. In OBS the lengths are 25, 5 and 15 minutes.
+  </p>
+  <div class="mb-3" style="max-width: 560px;">
+    <iframe src="{{ site.baseurl }}/projects/obs-pomodoro-timer/molly-pomodoro-timer.html?bg=teal&amp;focus=0.25&amp;short=0.15&amp;long=0.25&amp;sessions=2"
+            title="Live demo of the Pomodoro timer"
+            allow="autoplay"
+            style="width: 100%; height: 340px; border: 6px solid #1D3557; border-radius: 22px; background: #A8DADC;"></iframe>
+  </div>
+
+  <h2 class="mt-5">What it does</h2>
+  <div class="row mb-3">
+    <div class="col-md-4 mb-3">
+      <div class="p-3 h-100" style="background: #A8DADC; border-radius: 14px;">
+        <img src="{{ site.baseurl }}/assets/images/obs-pomodoro-timer-idle.png" alt="The timer in its ready state, showing 25:00." class="img-fluid mb-2" width="760" height="460">
+        <p class="mb-0" style="color: #1D3557;"><strong>Ready.</strong> Waits at 25:00 until you start it, or until you press Start Streaming or Start Recording in OBS.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="p-3 h-100" style="background: #A8DADC; border-radius: 14px;">
+        <img src="{{ site.baseurl }}/assets/images/obs-pomodoro-timer-focus.png" alt="The timer mid-focus, showing 18:41, with one of four session dots filled." class="img-fluid mb-2" width="760" height="460">
+        <p class="mb-0" style="color: #1D3557;"><strong>Focus.</strong> A progress bar, the clock time the block ends, and a dot for each finished session.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="p-3 h-100" style="background: #A8DADC; border-radius: 14px;">
+        <img src="{{ site.baseurl }}/assets/images/obs-pomodoro-timer-break.png" alt="The timer on a break, showing 03:14, with two of four session dots filled." class="img-fluid mb-2" width="760" height="460">
+        <p class="mb-0" style="color: #1D3557;"><strong>Break.</strong> A chime starts it, a different chime ends it. After four sessions you get the long one.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mt-5">How I got here</h2>
+  <ol>
+    <li><strong>I looked for a free OBS Pomodoro timer</strong> and installed a Lua script. Getting it to load took some troubleshooting of its own.</li>
+    <li><strong>It froze OBS.</strong> During a 2-minute test, the countdown reached 0:01 and OBS stopped responding. Restarting OBS froze it again straight away.</li>
+    <li><strong>I gave Claude hands-on access to OBS</strong> and let it test one piece at a time. OBS's own log showed no error, which is what makes a freeze like this so annoying. The common factor was the script together with the scene switch it triggered at the end of a block. I can't tell you which half is guilty, only that I no longer need either.</li>
+    <li><strong>The chimes never played anyway.</strong> The script's sounds came from hidden media sources, so nothing reached my headset.</li>
+    <li><strong>So we stopped patching and built something smaller:</strong> one HTML file that OBS shows as a Browser source. No script inside OBS, no scene switching.</li>
+  </ol>
+
+  <h2 class="mt-5">Why it is built this way</h2>
+  <ul>
+    <li><strong>One file, no plugin.</strong> A Browser source can't take OBS down with it the way a script can.</li>
+    <li><strong>It tells time from the clock, not from counting.</strong> OBS slows down hidden sources, so the timer stores when the block ends and works out what is left each time it draws.</li>
+    <li><strong>It remembers.</strong> State is saved in the source, so restarting OBS puts you back where you were. If OBS was closed long past the end of a block, it skips the chime instead of blasting it late.</li>
+    <li><strong>The chimes go through OBS audio.</strong> Turn on audio monitoring and you hear them in your headset, and viewers hear them too if you want that.</li>
+    <li><strong>It starts itself.</strong> OBS tells the page when you start streaming or recording, and a ready timer begins its first focus block.</li>
+    <li><strong>Reset asks twice.</strong> I hit Reset by accident during testing, so now it needs two presses within three seconds.</li>
+  </ul>
+
+  <h2 class="mt-5">Set it up in OBS</h2>
+  <ol>
+    <li>Download the zip above and unzip it into a folder you won't move or delete.</li>
+    <li>In OBS, under Sources, click <strong>+</strong> and choose <strong>Browser</strong>. Name it anything.</li>
+    <li>Check <strong>Local file</strong>, click Browse, and pick <code>molly-pomodoro-timer.html</code>.</li>
+    <li>Set Width to <strong>380</strong> and Height to <strong>230</strong>.</li>
+    <li>Check <strong>Control audio via OBS</strong>.</li>
+    <li>Set Page permissions to <strong>Read access to OBS status information</strong>. This is what lets it start when you go live.</li>
+    <li>Click OK. Then in the Audio Mixer, click the gear icon, choose <strong>Advanced Audio Properties</strong>, and set the source to <strong>Monitor and Output</strong>.</li>
+  </ol>
+  <p>
+    <strong>Controls:</strong> right-click the source and choose <strong>Interact</strong>. Hover to see Start, Skip and Reset. Inside that window, Space starts and pauses, and S skips. OBS hotkeys can't press buttons inside a Browser source, which is why there is no global hotkey.
+  </p>
+  <p>
+    <strong>Different lengths:</strong> open the HTML file in Notepad and change the numbers in the block labelled CONFIG. Defaults are 25 focus, 5 break, 15 long break, long break after 4 sessions.
+  </p>
+  <p>
+    <strong>Your own sounds:</strong> the two chimes in the zip are plain tones I generated for this page. Replace <code>chime-break.wav</code> and <code>chime-focus.wav</code> with any sounds you have the rights to use.
+  </p>
+
+  <h2 class="mt-5">What I haven't proven yet</h2>
+  <p>
+    I tested every phase change with short timers in a headless browser, and I skipped through the phases inside OBS. The first uninterrupted 25-minute block on a live stream is still ahead of me. I would rather say that here than have you find it out.
+  </p>
+
+  <p class="small mt-4" style="color: #1D3557;">
+    The Pomodoro Technique is Francesco Cirillo's. Built with Claude, tested on OBS Studio 33 on Windows.
+  </p>
+
+  <div class="d-flex justify-content-end align-items-center mt-4 pt-3" style="border-top: 1px solid #A8DADC;">
+    <p class="small mb-0 mr-3 text-right" style="color: #1D3557;">
+      <strong>Molly Purcell-Weatherwalks</strong><br>
+      <a href="https://mollypw.com" style="color: #1D3557;">mollypw.com</a>
+    </p>
+    <img src="{{ site.baseurl }}/assets/images/mepw-monogram.png" alt="" aria-hidden="true" width="48" height="48" style="pointer-events: none;">
+  </div>
+
+</div>
