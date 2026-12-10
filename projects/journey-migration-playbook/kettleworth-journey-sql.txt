@@ -1,3 +1,6 @@
+Project page: https://mollypw.com/projects/journey-migration-playbook/
+Website: https://mollypw.com
+
 KETTLEWORTH TEA CO: JOURNEY BRANCH SQL (BigQuery)
 Fictional company and fictional data. Replace YOUR_PROJECT.kettleworth.prospects with your own table path before running.
 
