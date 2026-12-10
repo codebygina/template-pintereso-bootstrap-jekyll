@@ -7,6 +7,7 @@ Kettleworth Tea Co and all 300 prospects are fictional.
 
 What is in this download
 - kettleworth-fictional-prospects.csv: the 300 fictional prospects. Load it into BigQuery.
+- journey-diagram-all-pages.pdf and journey-diagram-page-1.png, page-2.png, page-3.png: the three-page Lucid journey diagram.
 - kettleworth-journey-sql.txt: three BigQuery queries (assign each prospect to a branch, count prospects per branch, five QA checks).
 
 How to use it

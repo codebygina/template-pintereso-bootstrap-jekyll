@@ -34,6 +34,7 @@ A recreation of a real migration, using a fictional company (Kettleworth Tea Co)
 <p>
 <a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-journey-sql.txt" class="btn btn-outline-dark" download>Download the SQL</a>
 <a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-fictional-prospects.csv" class="btn btn-outline-dark" download>Download the fictional data</a>
+<a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-all-pages.pdf" class="btn btn-outline-dark" download>Download the diagrams (PDF)</a>
 </p>
 
 <h2 class="mt-4">The problem</h2>
@@ -50,6 +51,12 @@ A recreation of a real migration, using a fictional company (Kettleworth Tea Co)
 <li>Three BigQuery SQL queries: assign each prospect to a branch, count prospects per branch, and run five QA checks.</li>
 <li>An 18-case test matrix covering the branches.</li>
 </ul>
+
+<h2 class="mt-4">The journey diagram</h2>
+<p>Three pages, drawn in Lucid. Page 1 routes each prospect into a branch. Page 2 shows emails 1 to 7 and the steps after each one. Page 3 covers the window branch. Click an image to open it full size.</p>
+<p><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-1.png"><img src="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-1.png" alt="Journey diagram page 1 of 3: enrollment, suppression check, customer exit, and routing into 8 branches by the last email received." class="img-fluid" style="border: 1px solid rgba(29,53,87,.22);"></a></p>
+<p><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-2.png"><img src="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-2.png" alt="Journey diagram page 2 of 3: emails 1 to 7, then after each email the open check, click check, order check, and a 3 business day wait." class="img-fluid" style="border: 1px solid rgba(29,53,87,.22);"></a></p>
+<p><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-3.png"><img src="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-3.png" alt="Journey diagram page 3 of 3: the window branch for prospects who already received email 7, with open, click, and order checks and two End states." class="img-fluid" style="border: 1px solid rgba(29,53,87,.22);"></a></p>
 
 <h2 class="mt-4">What the SQL showed</h2>
 <p>Of 300 prospects, 41 were customers and left the journey at the start. The other 259 split across the 8 branches. The branch total matched the 300 rows in the source table.</p>
@@ -78,8 +85,10 @@ A recreation of a real migration, using a fictional company (Kettleworth Tea Co)
 
 <h2 class="mt-4">Download the files</h2>
 <div class="jmcard">
-<p>All three files are plain text. Open them in Notepad, TextEdit, Excel, or BigQuery.</p>
+<p>The SQL, data, and README are plain text; open them in Notepad, TextEdit, Excel, or BigQuery. The diagrams are images and a PDF.</p>
 <ul>
+<li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-all-pages.pdf" download>journey-diagram-all-pages.pdf</a>: all three diagram pages in one PDF.</li>
+<li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-1.png" download>journey-diagram-page-1.png</a>, <a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-2.png" download>page-2.png</a>, <a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-3.png" download>page-3.png</a>: the diagram pages as images.</li>
 <li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-journey-sql.txt" download>kettleworth-journey-sql.txt</a>: the three queries (assign branches, count per branch, five QA checks). Replace the table path <code>YOUR_PROJECT.kettleworth.prospects</code> with your own before running.</li>
 <li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-fictional-prospects.csv" download>kettleworth-fictional-prospects.csv</a>: the 300 fictional prospects. Load it into BigQuery to follow along.</li>
 <li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/README.txt" download>README.txt</a>: what is in the download and how to use it, with the project and site URLs.</li>
