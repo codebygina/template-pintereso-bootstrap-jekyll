@@ -14,6 +14,8 @@ layout: default
 
 <p>That's what marketing operations is for me: owning the marketing automation platform and making sure what it does matches what the business decided. My home base is Salesforce Account Engagement (Pardot), with HubSpot experience alongside it. Next, I'd like to do this work for a company that helps small businesses and solo sellers grow.</p>
 
+<div class="mb-3">{% include champion-disclosure.html %}</div>
+
 <p>(I also sell on Etsy, eBay, and Depop, so I've read those platform emails from the seller's side.)</p>
 
   <h2>Let's Talk</h2>
