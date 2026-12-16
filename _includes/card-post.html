@@ -1,55 +1,66 @@
-<div class="card card-pin  raco" {% unless post.image %} style="min-height:250px;background:#333;" {% endunless %}>
-        
-    {% unless post.image %}
-    
-       <a href="{{site.baseurl}}{{post.url}}"  class="d-block p-3">
-        <h2 class="card-title title text-white mb-3">{{ post.title }}</h2>         
-           <small class="d-block text-muted">{{ post.content | strip_html | truncatewords:25 }}</small>
-        <div class="more mr-2 mb-2">                
-            <i class="fa fa-arrow-circle-right text-white" aria-hidden="true"></i>
-        </div> 
-        </a>
-        
-    {% endunless %}
-        
-    {% if post.image %} 
-    
-    <div class="wrapcat">
+{% assign teaser = post.teaser | default: post.description %}
+{% assign d1 = post.date | date: '%Y-%m-%d' %}
+{% assign d2 = post.last_modified_at | date: '%Y-%m-%d' %}
+<div class="card card-pin raco" data-cats="{% for category in post.categories %}{{ category | slugify }} {% endfor %}" {% unless post.image %} style="min-height:250px;background:#333;" {% endunless %}>
 
-        <span class="pinme">
-            <a data-pin-do="buttonPin" href="https://www.pinterest.com/pin/create/button/?url={{site.url}}{{site.baseurl}}{{post.url}}&media={{site.url}}{{site.baseurl}}/{{post.image}}&description={{ post.title }} - {{ post.content | strip_html | truncatewords:25 }}"></a>
-        </span>
+  {% unless post.image %}
 
-         <span class="gotopost">
-             <a href="{{site.baseurl}}{{post.url}}" class="text-dark"><i class="fa fa-arrow-circle-right"></i> More
-             </a>
-         </span> 
+    <a href="{{site.baseurl}}{{post.url}}" class="d-block p-3" style="text-decoration:none;">
+      <h2 class="card-title title text-white mb-2">{{ post.title }}</h2>
+      <p class="text-white mb-2" style="font-size:.8rem;font-weight:400;"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>{% if post.last_modified_at and d1 != d2 %} &middot; Updated <time datetime="{{ post.last_modified_at | date_to_xmlschema }}">{{ post.last_modified_at | date: "%b %-d, %Y" }}</time>{% endif %}</p>
+      <p class="text-white mb-0" style="font-size:.95rem;line-height:1.5;font-weight:400;">{{ teaser | default: post.content | strip_html | truncatewords:45 }}</p>
+      <div class="more mr-2 mb-2">
+        <i class="fa fa-arrow-circle-right text-white" aria-hidden="true"></i>
+      </div>
+    </a>
 
-        <div class="showcat">
-            {% for category in post.categories %}
-              <a class="btn btn-sm btn-danger mb-1" href="{{site.baseurl}}/categories.html#{{ category | downcase }}">
-                {{ category }}
-              </a>
-            {% endfor %}
-        </div>
-
+    {% if post.categories.size > 0 %}
+    <div class="px-3 pb-4">
+      {% for category in post.categories %}
+      <a class="btn btn-sm mr-1 mb-1" style="background:#A8DADC;color:#1D3557;font-weight:700;text-decoration:none;" href="{{site.baseurl}}/posts/#{{ category | slugify }}">{{ category }}</a>
+      {% endfor %}
     </div>
-           
-    
-        <a href="{{site.baseurl}}{{post.url}}">
-         
-        <img class="card-img" src="{% if post.image contains "://" %}{{ post.image }}{% else %}{{ post.image | absolute_url }}{% endif %}" alt="{{ post.title }}">             
-        
-            <div class="notraco">
-                <h2 class="card-title title">{{ post.title }}</h2>
-                <div class="more">                
-                    <i class="fa fa-arrow-circle-right text-muted" aria-hidden="true"></i>
-                </div>  
-            </div>
-            
-         </a>
-    
     {% endif %}
-        
-   
+
+  {% endunless %}
+
+  {% if post.image %}
+
+  <div class="wrapcat">
+
+    <span class="pinme">
+      <a data-pin-do="buttonPin" href="https://www.pinterest.com/pin/create/button/?url={{site.url}}{{site.baseurl}}{{post.url}}&media={{site.url}}{{site.baseurl}}/{{post.image}}&description={{ post.title }} - {{ teaser | default: post.content | strip_html | truncatewords:45 }}"></a>
+    </span>
+
+    <span class="gotopost">
+      <a href="{{site.baseurl}}{{post.url}}" class="text-dark"><i class="fa fa-arrow-circle-right"></i> More</a>
+    </span>
+
+  </div>
+
+  <a href="{{site.baseurl}}{{post.url}}" style="text-decoration:none;">
+
+    <img class="card-img" src="{% if post.image contains "://" %}{{ post.image }}{% else %}{{ post.image | absolute_url }}{% endif %}" alt="{{ post.title }}">
+
+    <div class="notraco">
+      <h2 class="sr-only">{{ post.title }}</h2>
+      <p class="text-muted mb-2" style="font-size:.8rem;font-weight:400;"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>{% if post.last_modified_at and d1 != d2 %} &middot; Updated <time datetime="{{ post.last_modified_at | date_to_xmlschema }}">{{ post.last_modified_at | date: "%b %-d, %Y" }}</time>{% endif %}</p>
+      <p class="card-teaser text-dark mb-0" style="font-size:.95rem;line-height:1.5;font-weight:400;">{{ teaser }}</p>
+      <div class="more">
+        <i class="fa fa-arrow-circle-right text-muted" aria-hidden="true"></i>
+      </div>
+    </div>
+
+  </a>
+
+  {% if post.categories.size > 0 %}
+  <div style="background:#fff;padding:0 18px 14px;border-bottom-left-radius:3px;border-bottom-right-radius:3px;">
+    {% for category in post.categories %}
+    <a class="btn btn-sm mr-1 mb-1" style="background:#1D3557;color:#F1FAEE;font-weight:700;text-decoration:none;" href="{{site.baseurl}}/posts/#{{ category | slugify }}">{{ category }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% endif %}
+
 </div>

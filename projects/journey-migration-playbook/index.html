@@ -1,0 +1,117 @@
+---
+title: "Prospect journey migration: Live Journey Migration Playbook"
+layout: default
+permalink: "/projects/journey-migration-playbook/"
+image: "/assets/images/journey-migration-playbook-card.jpg"
+description: "A recreation of a real prospect journey migration with a fictional company and 300 fictional prospects: an 8-branch journey design, three BigQuery SQL queries, and QA checks."
+---
+<style>
+.jm{--navy:#1D3557;--red:#E63946;--steel:#457B9D;--teal:#A8DADC;--offwhite:#F1FAEE;--gold:#C9A227;color:var(--navy)}
+.jm .stat b{display:block;font-size:2rem;line-height:1.1}
+.jm .jmcard{background:#fff;padding:24px;border-radius:6px;margin:16px 0}
+.jm .jmcard a, .jm .jmcard .link{color:var(--steel)}
+.jm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 24px}
+.jm .stat{background:#fff;padding:16px;border-radius:6px;text-align:left}
+.jm .stat b{display:block;font-size:2rem;line-height:1.1}
+.jm .bars{margin:16px 0 8px}
+.jm .jmrow{display:grid;grid-template-columns:230px 1fr 40px;gap:12px;align-items:center;margin-bottom:8px;font-size:.95rem}
+.jm .track{background:#fff;border-radius:4px;height:22px}
+.jm .fill{background:var(--navy);height:22px;border-radius:4px}
+.jm .jmrow.cust .fill{background:var(--teal);outline:1px solid var(--navy)}
+.jm .num{text-align:right;font-weight:700}
+.jm .note{font-size:.95rem}
+@media(max-width:600px){.jm .jmrow{grid-template-columns:1fr 1fr 36px}.jm .jmrow span:first-child{grid-column:1/4}.jm .jmrow .track{grid-column:1/3}}
+</style>
+<div class="container mt-4 mb-5 jm" style="max-width: 860px;">
+
+<img src="{{ site.baseurl }}/assets/images/journey-migration-playbook-card.jpg" alt="Bar chart of prospects per journey branch above the title: Live journey migration playbook" class="img-fluid mb-4" style="border: 1px solid rgba(29,53,87,.22);" width="1200" height="675">
+
+<p class="mb-1" style="letter-spacing: .12em; font-weight: 700; font-size: .85rem; color: #1D3557;">MARKETING OPS PORTFOLIO PROJECT &middot; DECEMBER 2026</p>
+<h1 class="font-weight-bold title">Prospect journey migration: Live Journey Migration Playbook</h1>
+
+<p class="lead">
+A recreation of a real migration, using a fictional company (Kettleworth Tea Co) and 300 fictional prospects.
+</p>
+
+<p>
+<a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-journey-sql.txt" class="btn btn-outline-dark" download>Download the SQL</a>
+<a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-fictional-prospects.csv" class="btn btn-outline-dark" download>Download the fictional data</a>
+<a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-all-pages.pdf" class="btn btn-outline-dark" download>Download the diagrams (PDF)</a>
+</p>
+
+<h2 class="mt-4">The problem</h2>
+<p>Marketing creative had created updated, rebranded email templates and wanted to use them in an existing prospect journey program. I saw a chance to do more than swap templates. My main goal was campaign status reporting: adding each prospect to the right journey campaign with an accurate status, based on how they engaged with the emails. Marketing approved my recommendation.</p>
+<p>While planning the journey in Lucid, I found a risk. Prospects already in the old journey would get duplicate emails, or start the whole sequence over, unless I built a solution.</p>
+
+<h2 class="mt-4">The approach</h2>
+<p>I created the campaign statuses and the static lists. I planned a new journey that removes customers and adds the right status, with waiting periods before and between sends so prospects are not bombarded. To solve the duplicate problem, I added extra branches that pick up old-journey prospects where they left off. Then I built it with the new branded emails and tested it.</p>
+
+<h2 class="mt-4">What is in this project</h2>
+<ul>
+<li>A three-page journey diagram with 8 branches: one for prospects who never got an email, six for prospects who received emails 1 to 6, and one waiting branch for prospects who already received email 7. Customers exit before any branch.</li>
+<li>A 300-row fictional prospect file.</li>
+<li>Three BigQuery SQL queries: assign each prospect to a branch, count prospects per branch, and run five QA checks.</li>
+<li>An 18-case test matrix covering the branches.</li>
+</ul>
+
+<h2 class="mt-4">The journey diagram</h2>
+<p>Three pages, drawn in Lucid. Page 1 routes each prospect into a branch. Page 2 shows emails 1 to 7 and the steps after each one. Page 3 covers the window branch. Click an image to open it full size.</p>
+<p><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-1.png"><img src="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-1.png" alt="Journey diagram page 1 of 3: enrollment, suppression check, customer exit, and routing into 8 branches by the last email received." class="img-fluid" style="border: 1px solid rgba(29,53,87,.22);"></a></p>
+<p><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-2.png"><img src="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-2.png" alt="Journey diagram page 2 of 3: emails 1 to 7, then after each email the open check, click check, order check, and a 3 business day wait." class="img-fluid" style="border: 1px solid rgba(29,53,87,.22);"></a></p>
+<p><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-3.png"><img src="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-3.png" alt="Journey diagram page 3 of 3: the window branch for prospects who already received email 7, with open, click, and order checks and two End states." class="img-fluid" style="border: 1px solid rgba(29,53,87,.22);"></a></p>
+
+<h2 class="mt-4">What the SQL showed</h2>
+<p>Of 300 prospects, 41 were customers and left the journey at the start. The other 259 split across the 8 branches. The branch total matched the 300 rows in the source table.</p>
+<div class="stats">
+<div class="stat"><b>300</b>fictional prospects</div>
+<div class="stat"><b>41</b>customers, exited first</div>
+<div class="stat"><b>259</b>across 8 branches</div>
+<div class="stat"><b>5 of 5</b>QA checks passed</div>
+</div>
+<div class="bars" role="img" aria-label="Bar chart of prospects per branch: main branch 10, emails 1 to 6 received 13, 33, 28, 43, 40, 30, window branch 62, customers 41.">
+<div class="jmrow"><span>Main branch (no email yet)</span><div class="track"><div class="fill" style="width:16%"></div></div><span class="num">10</span></div>
+<div class="jmrow"><span>Received email 1</span><div class="track"><div class="fill" style="width:21%"></div></div><span class="num">13</span></div>
+<div class="jmrow"><span>Received email 2</span><div class="track"><div class="fill" style="width:53%"></div></div><span class="num">33</span></div>
+<div class="jmrow"><span>Received email 3</span><div class="track"><div class="fill" style="width:45%"></div></div><span class="num">28</span></div>
+<div class="jmrow"><span>Received email 4</span><div class="track"><div class="fill" style="width:69%"></div></div><span class="num">43</span></div>
+<div class="jmrow"><span>Received email 5</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="num">40</span></div>
+<div class="jmrow"><span>Received email 6</span><div class="track"><div class="fill" style="width:48%"></div></div><span class="num">30</span></div>
+<div class="jmrow"><span>Window branch (received email 7)</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">62</span></div>
+<div class="jmrow cust"><span>Customers (exit first)</span><div class="track"><div class="fill" style="width:66%"></div></div><span class="num">41</span></div>
+</div>
+<p>All five QA checks passed. When I moved the customer rule below the branch rules on purpose, check 5 failed, which showed me the check works.</p>
+
+<h2 class="mt-4">How I tested it</h2>
+<p>In the real program, I tested the flow directly in Pardot (Marketing Cloud Account Engagement). I ran tests through each activity listening point and each logic branch point.</p>
+<p>For this portfolio piece, I used BigQuery instead. I used Claude to generate a table of fake prospects, then used SQL to test the outcome of each branch. I would normally use Pardot to test a Pardot engagement program. Here I used BigQuery and SQL to practice both the journey logic and the SQL.</p>
+
+<h2 class="mt-4">Download the files</h2>
+<div class="jmcard">
+<p>The SQL, data, and README are plain text; open them in Notepad, TextEdit, Excel, or BigQuery. The diagrams are images and a PDF.</p>
+<ul>
+<li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-all-pages.pdf" download>journey-diagram-all-pages.pdf</a>: all three diagram pages in one PDF.</li>
+<li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-1.png" download>journey-diagram-page-1.png</a>, <a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-2.png" download>page-2.png</a>, <a href="{{ site.baseurl }}/projects/journey-migration-playbook/journey-diagram-page-3.png" download>page-3.png</a>: the diagram pages as images.</li>
+<li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-journey-sql.txt" download>kettleworth-journey-sql.txt</a>: the three queries (assign branches, count per branch, five QA checks). Replace the table path <code>YOUR_PROJECT.kettleworth.prospects</code> with your own before running.</li>
+<li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/kettleworth-fictional-prospects.csv" download>kettleworth-fictional-prospects.csv</a>: the 300 fictional prospects. Load it into BigQuery to follow along.</li>
+<li><a href="{{ site.baseurl }}/projects/journey-migration-playbook/README.txt" download>README.txt</a>: what is in the download and how to use it, with the project and site URLs.</li>
+</ul>
+</div>
+
+<h2 class="mt-4">My contribution</h2>
+<p>Marketing creative created the updated email templates and wanted to use them in the program, and marketing approved my proposal and my recommendation about duplicates. The proposal, the statuses, the lists, the journey plan, the build, and the testing were mine.</p>
+
+<h2 class="mt-4">A note on the fictional data</h2>
+<p class="note">The waiting periods in this version are placeholders. In a real program, send days and waiting periods are agreed during requirements gathering.</p>
+
+<div class="d-flex justify-content-between align-items-end mt-4 pt-3" style="border-top: 1px solid #A8DADC;">
+<p class="small mb-0" style="color: #1D3557;">Fictional company and data. December 2026.</p>
+<div class="d-flex align-items-center">
+<p class="small mb-0 mr-3 text-right" style="color: #1D3557;">
+<strong>Molly Purcell-Weatherwalks</strong><br>
+<a href="https://mollypw.com" style="color: #1D3557;">mollypw.com</a>
+</p>
+<img src="{{ site.baseurl }}/assets/images/mepw-monogram.png" alt="" aria-hidden="true" width="48" height="48" style="pointer-events: none;">
+</div>
+</div>
+
+</div>

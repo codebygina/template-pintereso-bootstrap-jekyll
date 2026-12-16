@@ -1,31 +1,23 @@
-<!--  Replace top menu links here -->
+<!--  Top menu links -->
+{% assign here = page.url %}
+{% assign on_posts = false %}
+{% if here == '/posts/' or page.layout == 'post' %}{% assign on_posts = true %}{% endif %}
 
 <li class="nav-item">
-    <a class="nav-link active" href="{{site.baseurl}}/index.html">Home</a>
+    <a class="nav-link{% if here == '/' or here == '/index.html' %} active{% endif %}"{% if here == '/' or here == '/index.html' %} aria-current="page"{% endif %} href="{{site.baseurl}}/">Home</a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="{{site.baseurl}}/categories.html">Categories</a>
+    <a class="nav-link{% if here contains '/about' and on_posts == false %} active{% endif %}"{% if here contains '/about' and on_posts == false %} aria-current="page"{% endif %} href="{{site.baseurl}}/about/">About Me</a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="{{site.baseurl}}/web-concepts-library/">Post</a>
+    <a class="nav-link{% if here contains '/projects' and on_posts == false %} active{% endif %}"{% if here contains '/projects' and on_posts == false %} aria-current="page"{% endif %} href="{{site.baseurl}}/projects/">Projects</a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="{{site.baseurl}}/contact.html">Contact</a>
+    <a class="nav-link{% if on_posts %} active{% endif %}"{% if on_posts %} aria-current="page"{% endif %} href="{{site.baseurl}}/posts/">Posts</a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="{{site.baseurl}}/about.html"><img class="rounded-circle mr-2" src="{{site.baseurl}}/{{site.avatar}}" width="30"><span class="align-middle">About</span></a>
+    <a class="nav-link{% if here contains '/contact' and on_posts == false %} active{% endif %}"{% if here contains '/contact' and on_posts == false %} aria-current="page"{% endif %} href="{{site.baseurl}}/contact/">Contact</a>
 </li>
-<li class="nav-item dropdown">
-	<a class="nav-link" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-	  <svg style="margin-top:10px;" class="_3DJPT" version="1.1" viewbox="0 0 32 32" width="21" height="21" aria-hidden="false" data-reactid="71"><path d="M7 15.5c0 1.9-1.6 3.5-3.5 3.5s-3.5-1.6-3.5-3.5 1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5zm21.5-3.5c-1.9 0-3.5 1.6-3.5 3.5s1.6 3.5 3.5 3.5 3.5-1.6 3.5-3.5-1.6-3.5-3.5-3.5zm-12.5 0c-1.9 0-3.5 1.6-3.5 3.5s1.6 3.5 3.5 3.5 3.5-1.6 3.5-3.5-1.6-3.5-3.5-3.5z" data-reactid="22"></path></svg>
-	</a>
-	<div class="dropdown-menu dropdown-menu-right shadow-lg" aria-labelledby="dropdown02">
-		<h4 class="dropdown-header display-4">Download Pintereso<br/> Free Bootstrap Jekyll Theme</h4>
-		<div class="dropdown-divider">
-		</div>
-		<span class="dropdown-item">
-			<a href="https://github.com/wowthemesnet/template-pintereso-bootstrap-jekyll/archive/master.zip" class="btn btn-primary d-block"><i class="fa fa-download"></i> Download
-			</a>
-		</span>
-	</div>
+<li class="nav-item ml-lg-3">
+    <a class="btn btn-sm nav-cta" href="https://calendly.com/purcell-weatherwalks-molly/25mins-with-molly" target="_blank" rel="noopener">Let's Talk</a>
 </li>

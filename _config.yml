@@ -1,12 +1,19 @@
 # Site
-name: 'Pintereso'
-description: 'Pintereso is a free Jekyll theme for awesome people like you, Pinterest like.'
-logo: 'assets/images/logo.png'
-favicon: 'assets/images/logo.png'
-baseurl: '/template-pintereso-bootstrap-jekyll'
+name: 'Molly Purcell-Weatherwalks'
+description: 'Marketing Operations & CRM for Pardot (Salesforce Marketing Cloud Account Engagement) and HubSpot. I trace CRM problems across systems and document what fixed them.'
+logo: 'assets/images/logo.svg'
+favicon: 'assets/images/logo.svg'
+url: 'https://mollypw.com'
+baseurl: ''
 avatar: 'assets/images/sal.jpg'
-disqus: 'demowebsite'
-email: 'wowthemesnet@gmail.com'
+email: 'purcell.molly@gmail.com'
+author:
+  name: 'Molly Purcell-Weatherwalks'
+social:
+  name: 'Molly Purcell-Weatherwalks'
+  links:
+    - 'https://www.linkedin.com/in/purcell-molly'
+    - 'https://github.com/MollyPW'
 
 include: ["_pages"]
 permalink: /:title/
@@ -20,6 +27,12 @@ plugins:
  
 # Defaults
 defaults:
+
+  # default social preview image (og:image) for any page that does not set its own
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/home-og.jpg
 
   # all posts
   - scope:

@@ -1,0 +1,39 @@
+# Molly Purcell-Weatherwalks
+
+> Marketing Operations and CRM portfolio of Molly Purcell-Weatherwalks: teardowns, guides and free tools for Salesforce Marketing Cloud Account Engagement (MCAE, formerly Pardot), Salesforce and HubSpot, written by a practitioner who traces CRM problems across systems and documents what fixed them.
+
+Molly is a Marketing Operations and CRM analyst with over a decade of experience owning Account Engagement environments, lead pipeline architecture, segmentation and suppression logic, and email deliverability. Teardowns are desk research drawn from vendor documentation.
+
+## About
+
+- [About Molly](https://mollypw.com/about/): Background, case studies (lead flow failure across four systems, IP warming, lifecycle nurture) and the roles she is looking for
+- [Contact](https://mollypw.com/contact/): How to reach Molly about roles or projects
+
+## Teardowns (one-page MCAE comparisons)
+
+- [Three ways to deal with duplicates between MCAE and Salesforce](https://mollypw.com/projects/mcae-duplicates-teardown/): How each system defines a duplicate, three ways to handle them, and a connector setting that is unavailable where you need it most
+- [Three ways to put AI in an MCAE program](https://mollypw.com/projects/mcae-ai-teardown/): Einstein and Agentforce, External Actions, and working outside the platform, with edition requirements and failure modes
+- [Three ways to text a prospect out of MCAE](https://mollypw.com/projects/mcae-sms-teardown/): Mogli, External Actions, and Marketing Cloud permission set licenses, with the gotchas
+
+## Free tools
+
+- [The foolproof IP warming checklist](https://mollypw.com/projects/ip-warming-checklist/): Every to-do before, during and after an IP warming project, with dates counted back from launch day
+- [Pomodoro timer for OBS](https://mollypw.com/projects/obs-pomodoro-timer/): A single-file timer for OBS Studio streams, built with Claude
+- [UTM Link Builder](https://mollypw.github.io/UTM-Link-Builder): Build consistent UTM-tagged campaign links
+
+## Guides
+
+- [How to fix your broken MCAE automation](https://mollypw.com/fix-your-broken-mcae-automation/): Diagnostic guide for inherited Account Engagement setups
+- [Combining MCAE and Salesforce email data](https://mollypw.com/Combining-MCAE-Salesforce-Email-analytics/): One quarterly email report from two systems
+- [Which Salesforce marketing tool is right for B2B teams](https://mollypw.com/which-salesforce-marketing-tool-is-right-for-b2b-teams/): MCAE vs. Marketing Cloud decision framework
+- [How to get the most out of Salesforce MCAE in 2026](https://mollypw.com/get-the-most-out-of-salesforce-mcae-in-2026/): Features that matter and the first 90 days
+- [HubSpot Workflows vs. Sequences](https://mollypw.com/HubSpot-Workflows-Sequences/): How they differ, checked against HubSpot documentation
+- [AI SEO is a data governance problem](https://mollypw.com/AI-SEO-data-governance/): Why entity naming, schema and crawler access are marketing ops work
+
+## Optional
+
+- [All posts](https://mollypw.com/posts/): Full article list on marketing operations, CRM data, email and AI search
+- [TrueTail nurture program](https://mollypw.com/MCAE-Pardot-Nurture-Program/): Fictional five-track Account Engagement nurture program with a results brief
+- [Email campaigns fail at the landing page](https://mollypw.com/email-campaigns-fail-at-the-landing-page/): Post-click landing page conversion
+- [AI search still needs someone to cite](https://mollypw.com/ai-search-still-needs-someone-to-cite/): The citation gap for crawlable small sites
+- [Excel formulas and features I rely on](https://mollypw.com/excel-formulas-and-features-i-rely-on/): Fifteen data-cleaning features and formulas

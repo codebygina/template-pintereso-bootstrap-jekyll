@@ -1,56 +1,127 @@
 ---
-title: "Pintereso Free Jekyll Theme"
+title: "Molly Purcell-Weatherwalks"
 layout: default
-description: "A great collection of free and premium themes and templates."
+description: "Marketing Operations & CRM for Pardot and HubSpot. When the plan says one thing and the system does another, I sort it out."
 ---
-
 <section class="mt-4 mb-5">
-    
-    <div class="container mb-4">
-        <h1 class="font-weight-bold title">Explore</h1>    
-        <div class="row">
-        {% include menu-categories.html %}
+  <div class="container text-center">
+    <img src="{{ site.baseurl }}/assets/images/sal.jpg" alt="Molly Purcell-Weatherwalks" class="rounded-circle mb-4" width="150">
+    <h1 class="font-weight-bold title">Molly Purcell-Weatherwalks</h1>
+    <p class="lead">Marketing Operations & CRM for Pardot and HubSpot. When the plan says one thing and the system does another, I sort it out.</p>
+    <div class="mt-4">
+      <a href="{{ site.baseurl }}/about/" class="btn btn-outline-dark m-2">About Molly</a>
+      <a href="{{ site.baseurl }}/projects/" class="btn btn-outline-dark m-2">Projects</a>
+      <a href="{{ site.baseurl }}/posts/" class="btn btn-outline-dark m-2">Posts</a>
+      <a href="{{ site.baseurl }}/contact/" class="btn btn-outline-dark m-2">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="container-fluid">
+  <div class="row">
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="{{ site.baseurl }}/assets/images/ip-warming-checklist-card.jpg" class="card-img-top" alt="The foolproof IP warming checklist project page">
+          <div class="card-body">
+            <h3>IP Warming Checklist</h3>
+            <p>A branded, dated checklist for warming a new sending IP or domain: DNS and Postmaster Tools setup, choosing your best content, finding your click baseline, growth and scale-back rules by mailbox provider, and a 9-step scale-back playbook. Interactive on the web, plus downloadable Word and PDF versions.</p>
+            <a href="https://mollypw.com/projects/ip-warming-checklist/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+          </div>
         </div>
     </div>
 
-    
-<div class="container-fluid">
-    
-    <div class="card-columns">        
-        {% for post in paginator.posts reversed %}
-            {% include card-post.html %}
-        {% endfor %}            
+    <div class="col-md-6 col-lg-4 mb-4">
+        {% assign post = site.posts | where: "slug", "MCAE-Pardot-Nurture-Program" | first %}
+        {% include card-post.html %}
     </div>
 
-    <div class="row justify-content-center mt-5">
-     <!-- Pagination links -->
-        {% if paginator.total_pages > 1 %}
-        <div class="pagination"> 
-          {% if paginator.previous_page %}
-            <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo; Prev</a>
-          {% else %}
-            <span class="prev">&laquo; Prev</span>
-          {% endif %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        {% assign post = site.posts | where: "slug", "Combining-MCAE-Salesforce-Email-analytics" | first %}
+        {% include card-post.html %}
+    </div>
 
-          {% for page in (1..paginator.total_pages) %}
-            {% if page == paginator.page %}
-              <span class="webjeda">{{ page }}</span>
-            {% elsif page == 1 %}
-              <a href="{{site.baseurl}}/">{{ page }}</a>
-            {% else %}
-              <a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a>
-            {% endif %}
-          {% endfor %}
-
-          {% if paginator.next_page %}
-            <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Next &raquo;</a>
-          {% else %}
-            <span class="next">Next &raquo;</span>
-          {% endif %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="{{ site.baseurl }}/assets/images/journey-migration-playbook-card.jpg" class="card-img-top" alt="Bar chart of prospects per journey branch above the title: Live journey migration playbook">
+          <div class="card-body">
+            <h3>Live Journey Migration Playbook</h3>
+            <p>A recreation of a real prospect journey migration with a fictional company and 300 fictional prospects: an 8-branch journey in Lucid, three BigQuery SQL queries that route and check every prospect, and a test matrix. Web page plus downloadable SQL and data.</p>
+            <a href="https://mollypw.com/projects/journey-migration-playbook/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+          </div>
         </div>
-        {% endif %}      
     </div>
 
-</div>    
-  
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="{{ site.baseurl }}/assets/images/mcae-duplicates-teardown-header.jpg" class="card-img-top" alt="Two identical vintage engraved pigeons facing each other, a gold halo behind one, above the title: three ways to deal with duplicates between MCAE and Salesforce">
+          <div class="card-body">
+            <h3>Three Ways to Deal with Duplicates Between MCAE and Salesforce</h3>
+            <p>A one-page Marketing Ops teardown of how MCAE and Salesforce each define a duplicate: why they show up, how to block them in Salesforce, live with them in MCAE, or merge them with a dedupe tool, and the connector setting that is unavailable where you need it most. Web page plus a downloadable PDF.</p>
+            <a href="https://mollypw.com/projects/mcae-duplicates-teardown/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="{{ site.baseurl }}/assets/images/ShowThisNotThat.png" class="card-img-top" alt="Show This, Not That: Pardot personalization tool">
+          <div class="card-body">
+            <h3>Show This, Not That</h3>
+            <p>Sending the right message to the right audience doesn't have to be complicated. Describe your if/then logic and my tool tells you which native Pardot feature to use, gives you the click-by-click setup, and generates a full QA test matrix with every prospect profile you need and what should render for each.</p>
+            <a href="https://mollypw.com/Show-This-Not-That-Pardot-Personalization-Tool/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="{{ site.baseurl }}/assets/images/mcae-ai-teardown-header.jpg" class="card-img-top" alt="One-page teardown: three ways to put AI in an MCAE program">
+          <div class="card-body">
+            <h3>Three Ways to Put AI in an MCAE Program</h3>
+            <p>A one-page Marketing Ops teardown of AI options for Account Engagement: Einstein and Agentforce, External Actions, and working outside the platform, with the edition requirements, failure modes and privacy paperwork from Salesforce documentation. Web page plus a downloadable PDF.</p>
+            <a href="https://mollypw.com/projects/mcae-ai-teardown/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="{{ site.baseurl }}/assets/images/utm-link-builder.jpg" class="card-img-top" alt="UTM Builder tool">
+          <div class="card-body">
+            <h3>UTM Builder</h3>
+            <p>A free, no-code UTM link builder for marketers. Builds campaign URLs from approved source, medium, campaign, and content values (including link-location tracking, e.g. header vs. footer), saves reusable presets by campaign type, and keeps attribution data clean and consistent across a team.</p>
+            <a href="https://mollypw.com/UTM-Link-Builder" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        {% assign post = site.posts | where: "slug", "HubSpot-Workflows-Sequences" | first %}
+        {% include card-post.html %}
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+          <img src="{{ site.baseurl }}/assets/images/mcae-sms-teardown-header.jpg" class="card-img-top" alt="One-page teardown: three ways to text a prospect out of MCAE">
+          <div class="card-body">
+            <h3>Three Ways to Text a Prospect out of MCAE*</h3>
+            <p>A one-page Marketing Ops teardown of SMS options for Account Engagement: Mogli, External Actions, and Salesforce's almost-native Marketing Cloud permission set licenses, with the limits and gotchas that are not in the sales deck. Web page plus a downloadable PDF.</p>
+            <a href="https://mollypw.com/projects/mcae-sms-teardown/" target="_blank" rel="noopener" class="btn btn-outline-dark">View Project</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        {% assign post = site.posts | where: "slug", "AI-SEO-data-governance" | first %}
+        {% include card-post.html %}
+    </div>
+
+  </div>
+  <div class="text-center mt-2">
+    <a href="{{ site.baseurl }}/projects/" class="btn btn-outline-dark m-2">See all projects</a>
+    <a href="{{ site.baseurl }}/posts/" class="btn btn-outline-dark m-2">See all posts</a>
+  </div>
+  </div>
 </section>

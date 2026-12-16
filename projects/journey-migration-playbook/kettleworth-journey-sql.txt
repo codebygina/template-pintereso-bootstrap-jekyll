@@ -1,0 +1,112 @@
+Project page: https://mollypw.com/projects/journey-migration-playbook/
+Website: https://mollypw.com
+
+KETTLEWORTH TEA CO: JOURNEY BRANCH SQL (BigQuery)
+Fictional company and fictional data. Replace YOUR_PROJECT.kettleworth.prospects with your own table path before running.
+
+==================================================
+FILE: 1_assign_branch.sql
+==================================================
+-- Query 1: put every prospect into one branch, in the same order as the diagram.
+-- Replace YOUR_PROJECT.kettleworth.prospects with your own table path.
+SELECT
+  prospect_id,
+  last_email_received,
+  has_ordered,
+  CASE
+    WHEN has_ordered = TRUE THEN 'X. Exit: already a customer'
+    WHEN last_email_received = 0 THEN '1. Send email 1 next (no email yet)'
+    WHEN last_email_received = 1 THEN '2. Send email 2 next'
+    WHEN last_email_received = 2 THEN '3. Send email 3 next'
+    WHEN last_email_received = 3 THEN '4. Send email 4 next'
+    WHEN last_email_received = 4 THEN '5. Send email 5 next'
+    WHEN last_email_received = 5 THEN '6. Send email 6 next'
+    WHEN last_email_received = 6 THEN '7. Send email 7 next'
+    WHEN last_email_received = 7 THEN 'W. Window branch (no send)'
+    ELSE 'CHECK: unexpected value'
+  END AS branch
+FROM `YOUR_PROJECT.kettleworth.prospects`
+ORDER BY prospect_id;
+
+
+==================================================
+FILE: 2_branch_counts.sql
+==================================================
+-- Query 2: count prospects per branch (the same CASE, wrapped so we can group it).
+WITH assigned AS (
+  SELECT
+    prospect_id,
+    CASE
+      WHEN has_ordered = TRUE THEN 'X. Exit: already a customer'
+      WHEN last_email_received = 0 THEN '1. Send email 1 next (no email yet)'
+      WHEN last_email_received = 1 THEN '2. Send email 2 next'
+      WHEN last_email_received = 2 THEN '3. Send email 3 next'
+      WHEN last_email_received = 3 THEN '4. Send email 4 next'
+      WHEN last_email_received = 4 THEN '5. Send email 5 next'
+      WHEN last_email_received = 5 THEN '6. Send email 6 next'
+      WHEN last_email_received = 6 THEN '7. Send email 7 next'
+      WHEN last_email_received = 7 THEN 'W. Window branch (no send)'
+      ELSE 'CHECK: unexpected value'
+    END AS branch
+  FROM `YOUR_PROJECT.kettleworth.prospects`
+),
+counts AS (
+  SELECT branch, COUNT(*) AS prospects
+  FROM assigned
+  GROUP BY branch
+)
+SELECT branch, prospects
+FROM (
+  SELECT branch, prospects, 1 AS sort_order FROM counts
+  UNION ALL
+  SELECT 'TOTAL of all branches', SUM(prospects), 2 FROM counts
+  UNION ALL
+  SELECT 'Rows in the original table', COUNT(*), 3
+  FROM `YOUR_PROJECT.kettleworth.prospects`
+)
+ORDER BY sort_order, branch;
+
+
+==================================================
+FILE: 3_qa_checks.sql
+==================================================
+-- Query 3: five pass/fail checks. Every row should say PASS.
+-- The first four test the raw data; the fifth tests the CASE logic itself.
+WITH assigned AS (
+  SELECT
+    prospect_id,
+    has_ordered,
+    CASE
+      WHEN has_ordered = TRUE THEN 'X. Exit: already a customer'
+      WHEN last_email_received = 0 THEN '1. Send email 1 next (no email yet)'
+      WHEN last_email_received = 1 THEN '2. Send email 2 next'
+      WHEN last_email_received = 2 THEN '3. Send email 3 next'
+      WHEN last_email_received = 3 THEN '4. Send email 4 next'
+      WHEN last_email_received = 4 THEN '5. Send email 5 next'
+      WHEN last_email_received = 5 THEN '6. Send email 6 next'
+      WHEN last_email_received = 6 THEN '7. Send email 7 next'
+      WHEN last_email_received = 7 THEN 'W. Window branch (no send)'
+      ELSE 'CHECK: unexpected value'
+    END AS branch
+  FROM `YOUR_PROJECT.kettleworth.prospects`
+)
+SELECT 'Every prospect_id appears once' AS check_name,
+  IF(COUNT(*) = COUNT(DISTINCT prospect_id), 'PASS', 'FAIL') AS result
+FROM `YOUR_PROJECT.kettleworth.prospects`
+UNION ALL
+SELECT 'No missing last_email_received',
+  IF(COUNTIF(last_email_received IS NULL) = 0, 'PASS', 'FAIL')
+FROM `YOUR_PROJECT.kettleworth.prospects`
+UNION ALL
+SELECT 'last_email_received is only 0 to 7',
+  IF(COUNTIF(last_email_received NOT BETWEEN 0 AND 7) = 0, 'PASS', 'FAIL')
+FROM `YOUR_PROJECT.kettleworth.prospects`
+UNION ALL
+SELECT 'No missing has_ordered',
+  IF(COUNTIF(has_ordered IS NULL) = 0, 'PASS', 'FAIL')
+FROM `YOUR_PROJECT.kettleworth.prospects`
+UNION ALL
+SELECT 'No customer is routed to a send branch',
+  IF(COUNTIF(has_ordered = TRUE AND branch NOT LIKE 'X.%') = 0, 'PASS', 'FAIL')
+FROM assigned;
+
